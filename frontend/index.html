@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ledger — Expense Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="noise-overlay"></div>
+
+    <aside class="sidebar">
+        <div class="logo">
+            <span class="logo-icon">◈</span>
+            <span class="logo-text">Ledger</span>
+        </div>
+
+        <nav class="nav">
+            <div class="nav-item active" data-view="dashboard">
+                <span class="nav-icon">⬡</span>
+                <span>Dashboard</span>
+            </div>
+            <div class="nav-item" data-view="add">
+                <span class="nav-icon">＋</span>
+                <span>Add Entry</span>
+            </div>
+        </nav>
+
+        <div class="sidebar-stats">
+            <div class="stat-label">Total Spent</div>
+            <div class="stat-value" id="sidebar-total">₹0.00</div>
+            <div class="stat-sub" id="sidebar-count">0 entries</div>
+        </div>
+    </aside>
+
+    <main class="main-content">
+        <!-- Dashboard View -->
+        <div class="view active" id="view-dashboard">
+            <header class="page-header">
+                <div>
+                    <h1 class="page-title">Expenses</h1>
+                    <p class="page-sub">Your financial record</p>
+                </div>
+                <div class="header-controls">
+                    <select id="filter-category" class="select-pill" style="display:none">
+                        <option value="">All Categories</option>
+                        <option value="Food">Food</option>
+                        <option value="Transportation">Transportation</option>
+                        <option value="Entertainment">Entertainment</option>
+                        <option value="Healthcare">Healthcare</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Education">Education</option>
+                        <option value="Other">Other</option>
+                    </select>
+                    <select id="sort-order" class="select-pill">
+                        <option value="date_desc">Newest First</option>
+                        <option value="">Oldest First</option>
+                    </select>
+                </div>
+            </header>
+
+            <div class="category-pills" id="category-pills">
+                <button class="pill active" data-cat="">All</button>
+                <button class="pill" data-cat="Food">🍔 Food</button>
+                <button class="pill" data-cat="Transportation">🚗 Transport</button>
+                <button class="pill" data-cat="Entertainment">🎬 Fun</button>
+                <button class="pill" data-cat="Healthcare">🏥 Health</button>
+                <button class="pill" data-cat="Shopping">🛍️ Shopping</button>
+                <button class="pill" data-cat="Bills">📄 Bills</button>
+                <button class="pill" data-cat="Education">📚 Education</button>
+                <button class="pill" data-cat="Other">📌 Other</button>
+            </div>
+
+            <div class="expenses-grid" id="expenses-list">
+                <div class="loading-state" id="loading-expenses">
+                    <div class="spinner-ring"></div>
+                    <span>Loading...</span>
+                </div>
+            </div>
+
+            <div class="empty-state" id="no-expenses" style="display:none">
+                <div class="empty-icon">◎</div>
+                <p>No expenses found</p>
+                <span>Add your first entry to get started</span>
+            </div>
+        </div>
+
+        <!-- Add Expense View -->
+        <div class="view" id="view-add">
+            <header class="page-header">
+                <div>
+                    <h1 class="page-title">New Entry</h1>
+                    <p class="page-sub">Record an expense</p>
+                </div>
+            </header>
+
+            <div class="form-container">
+                <form id="expense-form">
+                    <div class="form-row">
+                        <div class="form-field wide">
+                            <label class="field-label">Amount</label>
+                            <div class="amount-input-wrap">
+                                <span class="currency-sym">₹</span>
+                                <input type="number" id="amount" name="amount" step="0.01" min="0.01" placeholder="0.00" required class="amount-input">
+                            </div>
+                        </div>
+                        <div class="form-field">
+                            <label class="field-label">Date</label>
+                            <input type="date" id="date" name="date" required class="field-input">
+                        </div>
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label">Description</label>
+                        <input type="text" id="description" name="description" placeholder="What did you spend on?" required class="field-input">
+                    </div>
+
+                    <div class="form-field">
+                        <label class="field-label">Category</label>
+                        <div class="category-grid" id="category-select">
+                            <label class="cat-option"><input type="radio" name="category" value="Food" required><span>🍔 Food</span></label>
+                            <label class="cat-option"><input type="radio" name="category" value="Transportation"><span>🚗 Transport</span></label>
+                            <label class="cat-option"><input type="radio" name="category" value="Entertainment"><span>🎬 Fun</span></label>
+                            <label class="cat-option"><input type="radio" name="category" value="Healthcare"><span>🏥 Health</span></label>
+                            <label class="cat-option"><input type="radio" name="category" value="Shopping"><span>🛍️ Shopping</span></label>
+                            <label class="cat-option"><input type="radio" name="category" value="Bills"><span>📄 Bills</span></label>
+                            <label class="cat-option"><input type="radio" name="category" value="Education"><span>📚 Education</span></label>
+                            <label class="cat-option"><input type="radio" name="category" value="Other"><span>📌 Other</span></label>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="submit-btn" id="submit-btn">
+                        <span class="btn-text">Add Expense</span>
+                        <span class="btn-loader" style="display:none"></span>
+                    </button>
+
+                    <div id="form-message" class="form-message" style="display:none"></div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>

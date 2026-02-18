@@ -1,0 +1,186 @@
+.total-card {
+  background: linear-gradient(135deg, #06b6d4 0%, #0891b2 100%);
+  border-radius: 20px;
+  padding: 30px;
+  color: white;
+  box-shadow: 0 10px 40px rgba(6, 182, 212, 0.3);
+  position: relative;
+  overflow: hidden;
+}
+
+.total-content {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  z-index: 2;
+}
+
+.total-icon {
+  font-size: 3.5rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.total-info {
+  flex: 1;
+}
+
+.total-label {
+  font-size: 1rem;
+  opacity: 0.9;
+  font-weight: 500;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.total-amount {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.total-count {
+  font-size: 0.95rem;
+  opacity: 0.9;
+  font-weight: 500;
+}
+
+.total-decoration {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.circle {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.circle-1 {
+  width: 150px;
+  height: 150px;
+  top: -50px;
+  right: -50px;
+}
+
+.circle-2 {
+  width: 100px;
+  height: 100px;
+  bottom: -30px;
+  right: 50px;
+  animation: pulse-circle 4s ease-in-out infinite;
+}
+
+.circle-3 {
+  width: 80px;
+  height: 80px;
+  bottom: 40px;
+  right: -20px;
+  animation: pulse-circle 3s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+@keyframes pulse-circle {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.1;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.2;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .total-card {
+    padding: 25px;
+  }
+
+  .total-amount {
+    font-size: 2rem;
+  }
+
+  .total-icon {
+    font-size: 3rem;
+  }
+
+  .total-label {
+    font-size: 0.9rem;
+  }
+
+  .total-count {
+    font-size: 0.85rem;
+  }
+
+  .circle-1 {
+    width: 120px;
+    height: 120px;
+  }
+
+  .circle-2 {
+    width: 80px;
+    height: 80px;
+  }
+
+  .circle-3 {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+@media (max-width: 480px) {
+  .total-card {
+    padding: 20px;
+  }
+
+  .total-content {
+    gap: 15px;
+  }
+
+  .total-amount {
+    font-size: 1.8rem;
+  }
+
+  .total-icon {
+    font-size: 2.5rem;
+  }
+
+  .total-label {
+    font-size: 0.85rem;
+  }
+
+  .total-count {
+    font-size: 0.8rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .total-card {
+    padding: 25px;
+  }
+
+  .total-amount {
+    font-size: 2rem;
+  }
+
+  .total-icon {
+    font-size: 3rem;
+  }
+}
